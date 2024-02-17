@@ -1,0 +1,10 @@
+﻿global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Configuration;
+global using HairSaloon.Application.Common.Interfaces;
+global using HairSaloon.Http.Email;
+global using HairSaloon.Http.Models;
+global using MailKit;
+global using MailKit.Net.Smtp;
+global using MailKit.Security;
+global using Microsoft.Extensions.Options;
+global using MimeKit;

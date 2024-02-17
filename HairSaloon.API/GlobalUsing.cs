@@ -1,0 +1,20 @@
+﻿global using HairSaloon.Application.Users.Queries;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.Authentication.JwtBearer;
+global using Microsoft.IdentityModel.Tokens;
+global using System.Text;
+global using HairSaloon.Application;
+global using HairSaloon.Persistence;
+global using HairSaloon.Application.Common.Interfaces;
+global using HairSaloon.API.Services;
+global using HairSaloon.Application.Common.Exceptions;
+global using MediatR;
+global using System.IdentityModel.Tokens.Jwt;
+global using System.Security.Claims;
+global using HairSaloon.API.Models;
+global using HairSaloon.API.Middlewares;
+global using HairSaloon.Persistence.Data;
+global using HairSaloon.Application.Users;
+global using System.Text.Json;
+global using Microsoft.AspNetCore.Authorization;
+
