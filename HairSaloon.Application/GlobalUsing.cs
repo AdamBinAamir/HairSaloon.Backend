@@ -23,4 +23,5 @@ global using Quartz;
 global using HairSaloon.Application.Common.Behaviours;
 global using AutoMapper.QueryableExtensions;
 global using HairSaloon.Application.Users.Queries;
-global using HairSaloon.Application.Common;
+global using HairSaloon.Domain.Common.Enums;
+global using HairSaloon.Application.Common.Enums;

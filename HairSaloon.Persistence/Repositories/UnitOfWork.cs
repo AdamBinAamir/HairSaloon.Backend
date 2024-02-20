@@ -4,9 +4,7 @@ public class UnitOfWork : IUnitOfWork
     private readonly ApplicationDbContext _context;
     private IDbContextTransaction? _transaction;
     private IRepository<User>? usersRepository { get; set; }
-    private IRepository<Ride>? ridesRepository { get; set; }
-    private IRepository<Location>? locationsRepository { get; set; }
-    private IRepository<BookedRide>? bookedRidesRepository { get; set; }
+    private IRepository<Appointment>? appointmentsRepository { get; set; }
     private IRepository<Setting>? settingsRepository { get; set; }
 
     public UnitOfWork(ApplicationDbContext context)
@@ -25,35 +23,14 @@ public class UnitOfWork : IUnitOfWork
         }
     }
 
-    public IRepository<Ride> Rides
+    public IRepository<Appointment> Appointments
     {
         get
         {
-            if (ridesRepository is null)
-                ridesRepository = new EfCoreRepository<Ride>(_context);
+            if (appointmentsRepository is null)
+                appointmentsRepository = new EfCoreRepository<Appointment>(_context);
 
-            return ridesRepository;
-        }
-    }
-    public IRepository<Location> Locations
-    {
-        get
-        {
-            if (locationsRepository is null)
-                locationsRepository = new EfCoreRepository<Location>(_context);
-
-            return locationsRepository;
-        }
-    }
-
-    public IRepository<BookedRide> BookedRides
-    {
-        get
-        {
-            if (bookedRidesRepository is null)
-                bookedRidesRepository = new EfCoreRepository<BookedRide>(_context);
-
-            return bookedRidesRepository;
+            return appointmentsRepository;
         }
     }
 

@@ -7,9 +7,6 @@ public class SettingConfiguration : IEntityTypeConfiguration<Setting>
         builder.HasOne(x => x.User)
             .WithOne(u => u.Setting)
             .IsRequired();
-        builder.Property(x => x.TextSize).IsRequired();
-        builder.Property(x => x.TextColor).IsRequired();
-        builder.Property(x => x.PrimaryColor).IsRequired();
-        builder.Property(x => x.SecondaryColor).IsRequired();
+        builder.Property(x => x.Language).IsRequired();
     }
 }

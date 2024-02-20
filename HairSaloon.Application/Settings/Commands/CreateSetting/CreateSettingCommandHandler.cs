@@ -10,11 +10,11 @@ public class CreateSettingCommandHandler : IRequestHandler<CreateSettingCommand,
     }
     public async Task<SettingDto> Handle(CreateSettingCommand request, CancellationToken cancellationToken)
     {
-        var ride = _mapper.Map<Setting>(request);
+        var setting = _mapper.Map<Setting>(request);
 
-        await _unitOfWork.Settings.CreateAsync(ride);
+        await _unitOfWork.Settings.CreateAsync(setting);
         await _unitOfWork.CompleteAsync();
 
-        return _mapper.Map<SettingDto>(ride);
+        return _mapper.Map<SettingDto>(setting);
     }
 }

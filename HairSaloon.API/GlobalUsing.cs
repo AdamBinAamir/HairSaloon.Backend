@@ -17,4 +17,8 @@ global using HairSaloon.Persistence.Data;
 global using HairSaloon.Application.Users;
 global using System.Text.Json;
 global using Microsoft.AspNetCore.Authorization;
-
+global using HairSaloon.Application.Appointments;
+global using HairSaloon.Application.Appointments.Commands.CreateAppointment;
+global using HairSaloon.Application.Appointments.Queries.GetAllAppointments;
+global using HairSaloon.Application.Appointments.Queries.GetUserAppointments;
+global using HairSaloon.Application.Appointments.Commands.CancelAppointment;

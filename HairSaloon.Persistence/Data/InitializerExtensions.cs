@@ -37,25 +37,25 @@ public class ApplicationDbContextInitializer
 
     public async Task SeedAsync()
     {
-        var seededLocations = new List<Location>();
+        //var seededLocations = new List<Location>();
 
         try
         {
 
-            if (!await _context.Locations.AnyAsync())
-            {
-                var locationsJson = await File.ReadAllTextAsync(Path.Combine(_environment.ContentRootPath, "StaticFiles/Locations.json"));
-                var locationsData = System.Text.Json.JsonSerializer.Deserialize<List<string>>(locationsJson);
-                if (locationsData != null)
-                {
-                    var locations = locationsData.Select(segment => new Location
-                    {
-                        Name = segment
-                    }).ToList();
-                    await _context.Locations.AddRangeAsync(locations);
-                    seededLocations.AddRange(locations);
-                }
-            }
+            //if (!await _context.Locations.AnyAsync())
+            //{
+            //    var locationsJson = await File.ReadAllTextAsync(Path.Combine(_environment.ContentRootPath, "StaticFiles/Locations.json"));
+            //    var locationsData = System.Text.Json.JsonSerializer.Deserialize<List<string>>(locationsJson);
+            //    if (locationsData != null)
+            //    {
+            //        var locations = locationsData.Select(segment => new Location
+            //        {
+            //            Name = segment
+            //        }).ToList();
+            //        await _context.Locations.AddRangeAsync(locations);
+            //        seededLocations.AddRange(locations);
+            //    }
+            //}
 
             await _context.SaveChangesAsync();
         }
@@ -64,18 +64,4 @@ public class ApplicationDbContextInitializer
             throw;
         }
     }
-}
-
-public class ExpertiseSubexpertise
-{
-    [JsonPropertyName("expertise")]
-    public string Expertise { get; set; }
-
-    [JsonPropertyName("subExpertise")]
-    public List<string> SubExpertise { get; set; }
-}
-
-public class ExpertiseData
-{
-    public List<ExpertiseSubexpertise> ExpertiseSubexpertise { get; set; }
 }

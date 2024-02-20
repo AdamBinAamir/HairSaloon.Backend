@@ -18,10 +18,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserD
         var setting = new Setting
         {
             UserId = user.Id,
-            PrimaryColor = "#1976d2",
-            SecondaryColor = "#9c27b0",
-            TextColor = "#000000DE",
-            TextSize = 16
+            Language = "en",
         };
 
         await _unitOfWork.Settings.CreateAsync(setting);

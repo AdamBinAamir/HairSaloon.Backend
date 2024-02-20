@@ -8,7 +8,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(x => x.Password).IsRequired();
         builder.Property(x => x.Name).HasMaxLength(50).IsRequired();
         builder.Property(x => x.UserName).HasMaxLength(50).IsRequired();
-        builder.Property(x => x.PhoneNumber)
-          .IsRequired().HasMaxLength(20);
+        builder.Property(x => x.PhoneNumber).IsRequired().HasMaxLength(20);
     }
 }

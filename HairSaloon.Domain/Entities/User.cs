@@ -7,4 +7,5 @@ public class User : AuditableEntity
     public string Password { get; set; }
     public string Name { get; set; }
     public Setting Setting { get; set; }
+    public ICollection<Appointment> Appointments { get; set; }
 }
