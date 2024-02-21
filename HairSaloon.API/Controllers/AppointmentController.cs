@@ -19,7 +19,7 @@ public class AppointmentController : ControllerBase
     }
 
     [HttpPost("cancel")]
-    public async Task<ActionResult<AppointmentDto>> Cancel(CancelAppointmentCommand command)
+    public async Task<ActionResult<AppointmentDto>> Cancel([FromQuery] CancelAppointmentCommand command)
     {
         var appointment = await _mediator.Send(command);
         return Ok(appointment);

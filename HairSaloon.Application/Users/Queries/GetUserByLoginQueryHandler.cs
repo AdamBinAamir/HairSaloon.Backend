@@ -10,7 +10,7 @@ public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, U
     }
     public async Task<UserDto> Handle(GetUserByLoginQuery request, CancellationToken cancellationToken)
     {
-        var user = await _unitOfWork.Users.GetAll().AsNoTracking().Include(x => x.Setting)
+        var user = await _unitOfWork.Users.GetAll().AsNoTracking()
             .Where(x => x.EmailAddress == request.EmailAddress && x.Password == request.Password)
             .SingleOrDefaultAsync();
 

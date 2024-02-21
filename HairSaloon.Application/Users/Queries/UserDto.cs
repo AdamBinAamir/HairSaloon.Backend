@@ -2,7 +2,6 @@
 public class UserDto
 {
     public Guid Id { get; set; }
-    public Guid SettingId { get; set; }
     public string Name { get; set; }
     public string UserName { get; set; }
     public string EmailAddress { get; set; }
@@ -12,8 +11,7 @@ public class UserDto
     {
         public MappingProfile()
         {
-            CreateMap<User, UserDto>()
-                .ForMember(dest => dest.SettingId, config => config.MapFrom(src => src.Setting.Id));
+            CreateMap<User, UserDto>();
         }
     }
 }

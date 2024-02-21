@@ -5,7 +5,7 @@ public class UnitOfWork : IUnitOfWork
     private IDbContextTransaction? _transaction;
     private IRepository<User>? usersRepository { get; set; }
     private IRepository<Appointment>? appointmentsRepository { get; set; }
-    private IRepository<Setting>? settingsRepository { get; set; }
+    private IRepository<CustomerSupport>? customerSupportsRepository { get; set; }
 
     public UnitOfWork(ApplicationDbContext context)
     {
@@ -34,14 +34,14 @@ public class UnitOfWork : IUnitOfWork
         }
     }
 
-    public IRepository<Setting> Settings
+    public IRepository<CustomerSupport> CustomerSupports
     {
         get
         {
-            if (settingsRepository is null)
-                settingsRepository = new EfCoreRepository<Setting>(_context);
+            if (customerSupportsRepository is null)
+                customerSupportsRepository = new EfCoreRepository<CustomerSupport>(_context);
 
-            return settingsRepository;
+            return customerSupportsRepository;
         }
     }
 

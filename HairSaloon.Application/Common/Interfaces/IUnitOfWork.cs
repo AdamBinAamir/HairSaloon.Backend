@@ -3,7 +3,7 @@ public interface IUnitOfWork : IDisposable
 {
     public IRepository<User> Users { get; }
     public IRepository<Appointment> Appointments { get; }
-    public IRepository<Setting> Settings { get; }
+    public IRepository<CustomerSupport> CustomerSupports { get; }
 
     Task BeginTransactionAsync(CancellationToken cancellationToken = default);
     Task CommitTransactionAsync(CancellationToken cancellationToken = default);

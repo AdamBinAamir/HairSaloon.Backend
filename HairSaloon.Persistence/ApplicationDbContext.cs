@@ -5,8 +5,7 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<User> Users { get; set; }
     public DbSet<Appointment> Appointments { get; set; }
-    public DbSet<Setting> Settings { get; set; }
-
+    public DbSet<CustomerSupport> CustomerSupports { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

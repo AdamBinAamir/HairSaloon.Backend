@@ -96,7 +96,7 @@ namespace HairSaloon.Persistence.Migrations
                     b.ToTable("Appointments", (string)null);
                 });
 
-            modelBuilder.Entity("HairSaloon.Domain.Entities.Setting", b =>
+            modelBuilder.Entity("HairSaloon.Domain.Entities.CustomerSupport", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -114,12 +114,16 @@ namespace HairSaloon.Persistence.Migrations
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Language")
+                    b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<Guid?>("LastModifiedBy")
                         .HasColumnType("uniqueidentifier");
@@ -127,15 +131,24 @@ namespace HairSaloon.Persistence.Migrations
                     b.Property<DateTime?>("LastModifiedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
-
-                    b.ToTable("Settings", (string)null);
+                    b.ToTable("CustomerSupports", (string)null);
                 });
 
             modelBuilder.Entity("HairSaloon.Domain.Entities.User", b =>
@@ -205,23 +218,9 @@ namespace HairSaloon.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("HairSaloon.Domain.Entities.Setting", b =>
-                {
-                    b.HasOne("HairSaloon.Domain.Entities.User", "User")
-                        .WithOne("Setting")
-                        .HasForeignKey("HairSaloon.Domain.Entities.Setting", "UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("HairSaloon.Domain.Entities.User", b =>
                 {
                     b.Navigation("Appointments");
-
-                    b.Navigation("Setting")
-                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

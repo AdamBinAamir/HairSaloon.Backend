@@ -14,14 +14,6 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserD
         var user = _mapper.Map<User>(request);
 
         await _unitOfWork.Users.CreateAsync(user);
-
-        var setting = new Setting
-        {
-            UserId = user.Id,
-            Language = "en",
-        };
-
-        await _unitOfWork.Settings.CreateAsync(setting);
         await _unitOfWork.CompleteAsync();
 
         var userData = await _unitOfWork.Users.GetAll()

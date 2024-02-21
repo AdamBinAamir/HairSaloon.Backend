@@ -42,7 +42,7 @@ public class AccountController : ControllerBase
             Secure = true
         });
 
-        return Ok(new CurrentUserDto(user.Id.ToString(), user.SettingId.ToString(), user.Name, user.EmailAddress, user.PhoneNumber));
+        return Ok(new CurrentUserDto(user.Id.ToString(), user.Name, user.EmailAddress, user.PhoneNumber));
     }
 
     [HttpPost("logout")]
@@ -66,12 +66,11 @@ public class AccountController : ControllerBase
     public ActionResult<CurrentUserDto> GetCurrentUser()
     {
         var userId = _contextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        var settingId = _contextAccessor.HttpContext.User.FindFirstValue(CustomClaims.SettingId);
         var name = _contextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
         var email = _contextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Email);
         var phoneNumber = _contextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.MobilePhone);
 
-        return Ok(new CurrentUserDto(userId, settingId, name, email, phoneNumber));
+        return Ok(new CurrentUserDto(userId, name, email, phoneNumber));
     }
 
     private string GenerateToken(UserDto user)
@@ -79,7 +78,6 @@ public class AccountController : ControllerBase
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new Claim(CustomClaims.SettingId, user.SettingId.ToString()),
             new Claim(ClaimTypes.Name, user.Name.ToString()),
             new Claim(ClaimTypes.Email, user.EmailAddress.ToString()),
             new Claim(ClaimTypes.MobilePhone, user.PhoneNumber.ToString())
