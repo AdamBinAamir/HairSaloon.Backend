@@ -9,6 +9,7 @@ public class CustomerSupportDto
     public string Purpose { get; set; }
     public CustomerSupportStatus Status { get; set; }
     public Guid CreatedBy { get; set; }
+    public DateTime CreatedDate { get; set; }
 
     private class MappingProfile : Profile
     {
