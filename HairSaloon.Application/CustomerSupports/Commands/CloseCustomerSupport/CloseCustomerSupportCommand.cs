@@ -1,4 +1,4 @@
-﻿namespace HairSaloon.Application.CustomerSupports.Commands.CancelCustomerSupport;
+﻿namespace HairSaloon.Application.CustomerSupports.Commands.CloseCustomerSupport;
 public class CloseCustomerSupportCommand : IRequest<CustomerSupportDto>
 {
     public Guid Id { get; set; }

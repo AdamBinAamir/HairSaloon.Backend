@@ -1,6 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
+
+// Constants
 const string DefaultCorsPolicyName = "Default";
 
+// Configure services
 builder.Services.AddControllers();
 builder.Services.AddApplication();
 builder.Services.AddPersistence(builder.Configuration);
@@ -9,21 +12,24 @@ ConfigureCors(builder);
 ConfigureAuthentication(builder);
 builder.Services.AddAuthorization();
 
+// Configure API documentation
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddApplicationInsightsTelemetry();
 
+// Configure API behavior options
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.SuppressModelStateInvalidFilter = true;
 });
 
+// Build the application
 var app = builder.Build();
 await app.InitializeDatabaseAsync();
 
+// Configure middleware and endpoints
 app.UseSwagger();
 app.UseSwaggerUI();
-
 app.UseRequestLocalization();
 app.UseCookiePolicy();
 app.UseCors(DefaultCorsPolicyName);
@@ -33,8 +39,10 @@ app.UseAuthorization();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.MapControllers();
 
+// Run the application
 app.Run();
 
+// Authentication Configuration
 void ConfigureAuthentication(WebApplicationBuilder builder)
 {
     builder.Services.AddAuthentication(authOptions =>
@@ -42,43 +50,44 @@ void ConfigureAuthentication(WebApplicationBuilder builder)
         authOptions.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
         authOptions.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
     })
-        .AddCookie(cookieOptions =>
+    .AddCookie(cookieOptions =>
+    {
+        cookieOptions.Cookie.Name = "Access-Token";
+        cookieOptions.Events.OnRedirectToLogin = context =>
         {
-            cookieOptions.Cookie.Name = "Access-Token";
-            cookieOptions.Events.OnRedirectToLogin = context =>
-            {
-                context.Response.StatusCode = 401;
-                return Task.CompletedTask;
-            };
-        })
-        .AddJwtBearer(options =>
+            context.Response.StatusCode = 401;
+            return Task.CompletedTask;
+        };
+    })
+    .AddJwtBearer(options =>
+    {
+        options.SaveToken = true;
+        options.TokenValidationParameters = new TokenValidationParameters
         {
-            options.SaveToken = true;
-            options.TokenValidationParameters = new TokenValidationParameters
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidAudience = builder.Configuration["JwtConfiguration:ValidAudience"],
+            ValidIssuer = builder.Configuration["JwtConfiguration:ValidIssuer"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JwtConfiguration:SecretKey"])),
+            ClockSkew = TimeSpan.Zero
+        };
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
             {
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true,
-                ValidateIssuerSigningKey = true,
-                ValidAudience = builder.Configuration["JwtConfiguration:ValidAudience"],
-                ValidIssuer = builder.Configuration["JwtConfiguration:ValidIssuer"],
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JwtConfiguration:SecretKey"])),
-                ClockSkew = TimeSpan.Zero
-            };
-            options.Events = new JwtBearerEvents
-            {
-                OnMessageReceived = context =>
+                if (context.Request.Cookies.ContainsKey("Access-Token"))
                 {
-                    if (context.Request.Cookies.ContainsKey("Access-Token"))
-                    {
-                        context.Token = context.Request.Cookies["Access-Token"];
-                    }
-                    return Task.CompletedTask;
+                    context.Token = context.Request.Cookies["Access-Token"];
                 }
-            };
-        });
+                return Task.CompletedTask;
+            }
+        };
+    });
 }
 
+// CORS Configuration
 void ConfigureCors(WebApplicationBuilder builder)
 {
     var allowedCors = builder.Configuration["CorsOrigins"];

@@ -20,7 +20,6 @@
 	<ItemGroup>
 		<ProjectReference Include="..\HairSaloon.Application\HairSaloon.Application.csproj" />
 		<ProjectReference Include="..\HairSaloon.Domain\HairSaloon.Domain.csproj" />
-		<ProjectReference Include="..\HairSaloon.Http\HairSaloon.Http.csproj" />
 		<ProjectReference Include="..\HairSaloon.Persistence\HairSaloon.Persistence.csproj" />
 	</ItemGroup>
 

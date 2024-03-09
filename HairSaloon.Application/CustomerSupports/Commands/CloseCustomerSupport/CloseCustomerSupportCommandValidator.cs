@@ -1,8 +1,12 @@
-﻿namespace HairSaloon.Application.CustomerSupports.Commands.CancelCustomerSupport;
-public class CancelCustomerSupportCommandValidator : AbstractValidator<CloseCustomerSupportCommand>
+﻿namespace HairSaloon.Application.CustomerSupports.Commands.CloseCustomerSupport;
+
+// Validator for CloseCustomerSupportCommand
+public class CloseCustomerSupportCommandValidator : AbstractValidator<CloseCustomerSupportCommand>
 {
-    public CancelCustomerSupportCommandValidator()
+    // Constructor to set up validation rules
+    public CloseCustomerSupportCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty().WithMessage("Id is required.");
+        RuleFor(x => x.Id)
+            .NotEmpty().WithMessage("Id is required.");
     }
 }

@@ -23,6 +23,6 @@ global using HairSaloon.Application.Appointments.Queries.GetAllAppointments;
 global using HairSaloon.Application.Appointments.Queries.GetUserAppointments;
 global using HairSaloon.Application.Appointments.Commands.CancelAppointment;
 global using HairSaloon.Application.CustomerSupports;
-global using HairSaloon.Application.CustomerSupports.Commands.CancelCustomerSupport;
+global using HairSaloon.Application.CustomerSupports.Commands.CloseCustomerSupport;
 global using HairSaloon.Application.CustomerSupports.Commands.CreateCustomerSupport;
 global using HairSaloon.Application.CustomerSupports.Queries.GetAllCustomerSupports;
