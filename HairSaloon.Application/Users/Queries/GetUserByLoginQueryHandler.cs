@@ -1,4 +1,6 @@
-﻿namespace HairSaloon.Application.Users.Queries;
+using HairSaloon.Application.Common.Security;
+
+namespace HairSaloon.Application.Users.Queries;
 public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, UserDto>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -10,16 +12,19 @@ public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, U
     }
     public async Task<UserDto> Handle(GetUserByLoginQuery request, CancellationToken cancellationToken)
     {
-        var user = await _unitOfWork.Users.GetAll().AsNoTracking()
-            .Where(x => x.EmailAddress == request.EmailAddress && x.Password == request.Password)
-            .SingleOrDefaultAsync();
+        var user = await _unitOfWork.Users.GetAll()
+            .SingleOrDefaultAsync(x => x.EmailAddress == request.EmailAddress, cancellationToken);
 
-        if (user is not null)
+        if (user is null || !PasswordHelper.Verify(user.Password, request.Password, out var needsRehash))
+            return null;
+
+        if (needsRehash)
         {
-            var loggedInUser = _mapper.Map<UserDto>(user);
-            return loggedInUser;
+            user.Password = PasswordHelper.Hash(request.Password);
+            _unitOfWork.Users.Update(user);
+            await _unitOfWork.CompleteAsync(cancellationToken);
         }
-        return null;
-        //throw new UnAuthorizedException("Invalid Email or Password.");
+
+        return _mapper.Map<UserDto>(user);
     }
 }

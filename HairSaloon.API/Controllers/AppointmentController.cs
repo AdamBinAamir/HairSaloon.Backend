@@ -1,3 +1,4 @@
+using HairSaloon.Application.Appointments;
 ﻿namespace HairSaloon.API.Controllers;
 
 [Route("api/[controller]")]
@@ -26,7 +27,7 @@ public class AppointmentController : ControllerBase
     }
 
     [HttpGet("get-all")]
-    public async Task<ActionResult<List<AppointmentDto>>> GetAll()
+    public async Task<ActionResult<List<AppointmentSlotDto>>> GetAll()
     {
         var appointments = await _mediator.Send(new GetAllAppointmentsQuery());
         return Ok(appointments);

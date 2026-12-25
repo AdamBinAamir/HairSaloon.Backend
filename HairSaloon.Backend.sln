@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HairSaloon.Application", "H
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HairSaloon.Http", "HairSaloon.Http\HairSaloon.Http.csproj", "{7109E63E-54A0-4ED8-B70F-4EADDB0EBF6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HairSaloon.Tests", "HairSaloon.Tests\HairSaloon.Tests.csproj", "{C7DBA050-004E-405C-ADAB-6A348A3A7DFB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,10 @@ Global
 		{7109E63E-54A0-4ED8-B70F-4EADDB0EBF6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7109E63E-54A0-4ED8-B70F-4EADDB0EBF6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7109E63E-54A0-4ED8-B70F-4EADDB0EBF6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7DBA050-004E-405C-ADAB-6A348A3A7DFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7DBA050-004E-405C-ADAB-6A348A3A7DFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7DBA050-004E-405C-ADAB-6A348A3A7DFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7DBA050-004E-405C-ADAB-6A348A3A7DFB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,3 +1,4 @@
+using HairSaloon.Http;
 var builder = WebApplication.CreateBuilder(args);
 const string DefaultCorsPolicyName = "Default";
 
@@ -5,6 +6,7 @@ builder.Services.AddControllers();
 builder.Services.AddApplication();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddHttp(builder.Configuration);
 ConfigureCors(builder);
 ConfigureAuthentication(builder);
 builder.Services.AddAuthorization();

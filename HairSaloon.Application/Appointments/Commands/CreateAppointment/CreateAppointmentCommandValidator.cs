@@ -1,4 +1,4 @@
-﻿namespace HairSaloon.Application.Appointments.Commands.CreateAppointment;
+namespace HairSaloon.Application.Appointments.Commands.CreateAppointment;
 public class CreateAppointmentCommandValidator : AbstractValidator<CreateAppointmentCommand>
 {
     public CreateAppointmentCommandValidator()
@@ -15,14 +15,13 @@ public class CreateAppointmentCommandValidator : AbstractValidator<CreateAppoint
 
         RuleFor(x => x.Stylist).NotEmpty().WithMessage("Stylist is required.");
 
-        RuleFor(x => x.Date).NotEmpty().WithMessage("Date is required.");
+        RuleFor(x => x.Date).NotEmpty().WithMessage("Date is required.")
+            .GreaterThan(DateTime.UtcNow).WithMessage("Appointment date must be in the future.");
 
         RuleFor(x => x.CustomerName).NotEmpty().WithMessage("CustomerName is required.");
 
         RuleFor(x => x.Service).NotEmpty().WithMessage("Service is required.");
 
         RuleFor(x => x.Language).NotEmpty().WithMessage("Language is required.");
-
-        RuleFor(x => x.UserId).NotEmpty().WithMessage("UserId is required.");
     }
 }
